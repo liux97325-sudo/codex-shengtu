@@ -53,13 +53,25 @@ cp -R SKILL.md agents references scripts \
 
 ## 触发方式
 
-在 Codex 中使用这些表达都可以触发：
+这个技能默认不接管普通生图请求。只有明确提到 `codex生图`、`codex-shengtu`、`GPT 网页版生图`、`ChatGPT Web 生图` 或明确要求通过 ChatGPT 网页/Mac App 生图时才应触发。
+
+普通表达，例如：
+
+```text
+生成一张苹果图片
+画一张海报
+帮我生图
+```
+
+应该继续使用 Codex 原来的默认生图逻辑，而不是这个 skill。
+
+在 Codex 中使用这些表达才触发：
 
 ```text
 用 codex生图 生成一张苹果图片
 用 codex生图 批量生成 3 张商品海报
-生成图片：一张自然光下的生活方式摄影
 GPT 网页版生图：一张 1:1 方图
+使用 codex-shengtu 生成一张自然光下的生活方式摄影
 ```
 
 ## 工作流程

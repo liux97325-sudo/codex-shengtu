@@ -4,4 +4,4 @@ interface:
   default_prompt: "Use $codex-shengtu to generate images through ChatGPT without built-in image_gen."
 
 policy:
-  allow_implicit_invocation: true
+  allow_implicit_invocation: false

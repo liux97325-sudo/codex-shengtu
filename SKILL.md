@@ -1,6 +1,6 @@
 ---
 name: codex-shengtu
-description: Use when the user asks Codex to generate images through "codex生图", "Codex 生图", image generation, batch image generation, GPT web image generation, or explicitly wants ChatGPT/ChatGPT Mac App image generation instead of Codex built-in image_gen. This skill makes Codex write one prompt per requested image, then use Chrome automation with ChatGPT web first, falling back to GPT Mac App plus Computer Use when Chrome automation is unavailable, to generate, save, package, and clean up images with project-isolated temporary storage.
+description: Use only when the user explicitly asks to use "codex生图", "codex-shengtu", "Codex 生图", "GPT 网页版生图", "ChatGPT web image generation", or asks to generate images through ChatGPT Web/Mac App instead of Codex built-in image generation. Do not use for ordinary image generation requests that do not explicitly name this skill or the ChatGPT web/app backend. This skill makes Codex write one prompt per requested image, then use Chrome automation with ChatGPT web first, falling back to GPT Mac App plus Computer Use when Chrome automation is unavailable, to generate, save, package, and clean up images with project-isolated temporary storage.
 ---
 
 # Codex Shengtu
@@ -9,6 +9,8 @@ Generate images through ChatGPT instead of the built-in `image_gen` tool.
 
 ## Hard Rules
 
+- Use this skill only when the user explicitly names `codex生图`, `codex-shengtu`, `Codex 生图`, `GPT 网页版生图`, or explicitly asks for ChatGPT Web/Mac App image generation.
+- For ordinary requests such as "生成图片", "画一张图", or "帮我生图" that do not explicitly name this skill or the ChatGPT web/app backend, do not use this skill; let Codex use its normal image generation behavior.
 - Do not call the built-in `image_gen` tool while this skill is active.
 - Prefer `chrome:control-chrome` with the ChatGPT web app so Chrome can reuse the user's ChatGPT login state.
 - If Chrome automation is unavailable or cannot communicate with the Codex Chrome Extension, use the installed GPT/ChatGPT Mac app through `computer-use:computer-use` as the fallback execution backend.
