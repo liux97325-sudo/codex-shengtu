@@ -1,0 +1,7 @@
+interface:
+  display_name: "codex生图"
+  short_description: "通过GPT网页或Mac应用逐张生成并打包图片"
+  default_prompt: "Use $codex-shengtu to generate images through ChatGPT without built-in image_gen."
+
+policy:
+  allow_implicit_invocation: true
